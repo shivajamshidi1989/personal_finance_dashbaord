@@ -1,0 +1,16 @@
+<header class="mb-3">
+  <h2 class="page-title">Categories</h2>
+  <p class="page-subtitle">Organize your expenses and income categories.</p>
+</header>
+
+<section class="row g-3">
+  @for (category of categories(); track category.id) {
+    <article class="col-12 col-md-6 col-xl-4">
+      <div class="panel h-100">
+        <p class="mb-1 fs-4">{{ category.icon }}</p>
+        <p class="mb-0 fw-semibold">{{ category.name }}</p>
+        <small class="muted">{{ category.count }} transactions</small>
+      </div>
+    </article>
+  }
+</section>

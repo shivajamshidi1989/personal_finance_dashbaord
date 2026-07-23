@@ -1,0 +1,47 @@
+<header class="mb-3 d-flex justify-content-between align-items-end gap-2">
+  <div>
+    <h2 class="page-title">Accounts</h2>
+    <p class="page-subtitle">All connected bank and credit accounts.</p>
+  </div>
+  <button type="button" class="btn btn-sm btn-outline-light" (click)="toggleBalances()">
+    {{ hideBalances() ? 'Show balances' : 'Hide balances' }}
+  </button>
+</header>
+
+<section class="row g-3 mb-3">
+  <article class="col-12 col-md-4">
+    <div class="panel">
+      <p class="muted mb-1">Net Worth</p>
+      <p class="fs-5 fw-bold mb-0">{{ masked(netWorth()) }}</p>
+    </div>
+  </article>
+  <article class="col-12 col-md-4">
+    <div class="panel">
+      <p class="muted mb-1">Assets</p>
+      <p class="fs-5 fw-bold mb-0">{{ masked(totalAssets()) }}</p>
+    </div>
+  </article>
+  <article class="col-12 col-md-4">
+    <div class="panel">
+      <p class="muted mb-1">Liabilities</p>
+      <p class="fs-5 fw-bold mb-0">{{ masked(totalDebt()) }}</p>
+    </div>
+  </article>
+</section>
+
+<section class="row g-3">
+  @for (account of accounts(); track account.id) {
+    <article class="col-12 col-lg-6">
+      <div class="panel h-100">
+        <div class="d-flex justify-content-between align-items-start mb-2">
+          <div>
+            <p class="mb-0 fw-semibold">{{ account.name }}</p>
+            <small class="muted">{{ account.bank }} · ••••{{ account.last4 }}</small>
+          </div>
+          <span class="badge text-bg-dark">{{ account.type }}</span>
+        </div>
+        <p class="mb-0 fs-5 fw-bold">{{ masked(account.balance) }}</p>
+      </div>
+    </article>
+  }
+</section>

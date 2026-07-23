@@ -1,0 +1,41 @@
+<header class="mb-3">
+  <h2 class="page-title">Budgets</h2>
+  <p class="page-subtitle">Track spending against monthly category limits.</p>
+</header>
+
+<section class="row g-3 mb-3">
+  <article class="col-12 col-md-6">
+    <div class="panel">
+      <p class="muted mb-1">Total Budget</p>
+      <p class="fs-5 fw-bold mb-0">{{ formatCurrency(totalBudget(), 0) }}</p>
+    </div>
+  </article>
+  <article class="col-12 col-md-6">
+    <div class="panel">
+      <p class="muted mb-1">Total Spent</p>
+      <p class="fs-5 fw-bold mb-0">{{ formatCurrency(totalSpent(), 0) }}</p>
+    </div>
+  </article>
+</section>
+
+<section class="d-grid gap-2">
+  @for (budget of budgets(); track budget.id) {
+    <article class="panel">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <p class="mb-0 fw-semibold">{{ budget.icon }} {{ budget.category }}</p>
+        <small class="muted">
+          {{ formatCurrency(budget.spent) }} of {{ formatCurrency(budget.budget, 0) }}
+        </small>
+      </div>
+      <div
+        class="progress"
+        role="progressbar"
+        [attr.aria-valuenow]="progressPercent(budget)"
+        aria-valuemin="0"
+        aria-valuemax="100"
+      >
+        <div class="progress-bar" [style.width.%]="progressPercent(budget)"></div>
+      </div>
+    </article>
+  }
+</section>

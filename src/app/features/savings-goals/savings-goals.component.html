@@ -1,0 +1,44 @@
+<header class="mb-3">
+  <h2 class="page-title">Savings Goals</h2>
+  <p class="page-subtitle">Track progress toward your personal targets.</p>
+</header>
+
+<section class="row g-3 mb-3">
+  <article class="col-12 col-md-6">
+    <div class="panel">
+      <p class="muted mb-1">Total Saved</p>
+      <p class="fs-5 fw-bold mb-0">{{ formatCurrency(totalSaved(), 0) }}</p>
+    </div>
+  </article>
+  <article class="col-12 col-md-6">
+    <div class="panel">
+      <p class="muted mb-1">Overall Progress</p>
+      <p class="fs-5 fw-bold mb-0">{{ progressPercent() }}%</p>
+    </div>
+  </article>
+</section>
+
+<section class="row g-3">
+  @for (goal of goals(); track goal.id) {
+    <article class="col-12 col-lg-6">
+      <div class="panel h-100">
+        <div class="d-flex justify-content-between mb-2">
+          <p class="mb-0 fw-semibold">{{ goal.icon }} {{ goal.name }}</p>
+          <small class="muted">{{ monthsLeft(goal.deadline) }} mo left</small>
+        </div>
+        <p class="mb-1 muted">
+          Saved {{ formatCurrency(goal.current, 0) }} of {{ formatCurrency(goal.target, 0) }}
+        </p>
+        <div
+          class="progress"
+          role="progressbar"
+          [attr.aria-valuenow]="goalPercent(goal.current, goal.target)"
+          aria-valuemin="0"
+          aria-valuemax="100"
+        >
+          <div class="progress-bar" [style.width.%]="goalPercent(goal.current, goal.target)"></div>
+        </div>
+      </div>
+    </article>
+  }
+</section>

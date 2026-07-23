@@ -1,0 +1,34 @@
+<header class="mb-3">
+  <h2 class="page-title">Recurring Payments</h2>
+  <p class="page-subtitle">Subscriptions and bills tracked by schedule.</p>
+</header>
+
+<section class="row g-3 mb-3">
+  <article class="col-12 col-md-6">
+    <div class="panel">
+      <p class="muted mb-1">Monthly Total</p>
+      <p class="fs-5 fw-bold mb-0">{{ formatCurrency(monthlyTotal()) }}</p>
+    </div>
+  </article>
+  <article class="col-12 col-md-6">
+    <div class="panel">
+      <p class="muted mb-1">Annual Total</p>
+      <p class="fs-5 fw-bold mb-0">{{ formatCurrency(monthlyTotal() * 12, 0) }}</p>
+    </div>
+  </article>
+</section>
+
+<section class="d-grid gap-2">
+  @for (payment of payments(); track payment.id) {
+    <article class="panel d-flex justify-content-between align-items-center">
+      <div>
+        <p class="mb-0 fw-semibold">{{ payment.icon }} {{ payment.name }}</p>
+        <small class="muted">{{ payment.category }} · Next: {{ formatDate(payment.nextDate) }}</small>
+      </div>
+      <div class="text-end">
+        <p class="mb-0 fw-semibold">{{ formatCurrency(payment.amount) }}/mo</p>
+        <small class="badge text-bg-dark">{{ payment.status }}</small>
+      </div>
+    </article>
+  }
+</section>

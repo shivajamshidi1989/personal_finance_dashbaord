@@ -1,0 +1,29 @@
+<header class="mb-3">
+  <h2 class="page-title">Settings</h2>
+  <p class="page-subtitle">Manage your preferences and account options.</p>
+</header>
+
+<section class="panel mb-3">
+  <h3 class="h5">Preferences</h3>
+  <div class="d-grid gap-2 mt-3">
+    <button type="button" class="btn btn-outline-light text-start" [attr.aria-pressed]="darkMode()">
+      Dark Mode: {{ darkMode() ? 'On' : 'Off' }}
+    </button>
+    <button
+      type="button"
+      class="btn btn-outline-light text-start"
+      [attr.aria-pressed]="pushNotifications()"
+    >
+      Push Notifications: {{ pushNotifications() ? 'On' : 'Off' }}
+    </button>
+    <button type="button" class="btn btn-outline-light text-start" [attr.aria-pressed]="twoFactor()">
+      Two-factor Authentication: {{ twoFactor() ? 'On' : 'Off' }}
+    </button>
+  </div>
+</section>
+
+<section class="panel">
+  <h3 class="h5">Profile</h3>
+  <p class="mb-1">Alex Morgan</p>
+  <p class="muted mb-0">alex.morganemail.com</p>
+</section>

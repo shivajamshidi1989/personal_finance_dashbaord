@@ -1,0 +1,51 @@
+<header class="mb-3">
+  <h2 class="page-title">Reports</h2>
+  <p class="page-subtitle">Quick overview of cash flow and spending patterns.</p>
+</header>
+
+<section class="panel mb-3">
+  <div class="btn-group" role="tablist" aria-label="Report sections">
+    @for (tabItem of tabs; track tabItem.id) {
+      <button
+        type="button"
+        class="btn"
+        [class.btn-warning]="tab() === tabItem.id"
+        [class.btn-outline-light]="tab() !== tabItem.id"
+        [attr.aria-selected]="tab() === tabItem.id"
+        (click)="setTab(tabItem.id)"
+      >
+        {{ tabItem.label }}
+      </button>
+    }
+  </div>
+</section>
+
+@if (tab() === 'overview') {
+  <section class="panel">
+    <p class="mb-2">This month summary</p>
+    <p class="mb-1">Income: <strong>{{ formatCurrency(income(), 0) }}</strong></p>
+    <p class="mb-1">Expenses: <strong>{{ formatCurrency(expenses(), 0) }}</strong></p>
+    <p class="mb-0">Net: <strong>{{ formatCurrency(income() - expenses(), 0) }}</strong></p>
+  </section>
+}
+
+@if (tab() === 'cashflow') {
+  <section class="panel">
+    <p class="mb-2 fw-semibold">Cash Flow Health</p>
+    <p class="mb-0 muted">
+      You are saving
+      {{ savingsRate() }}% of tracked income in this sample dataset.
+    </p>
+  </section>
+}
+
+@if (tab() === 'spending') {
+  <section class="d-grid gap-2">
+    @for (budget of budgets(); track budget.id) {
+      <article class="panel d-flex justify-content-between align-items-center">
+        <span>{{ budget.category }}</span>
+        <strong>{{ formatCurrency(budget.spent, 0) }}</strong>
+      </article>
+    }
+  </section>
+}

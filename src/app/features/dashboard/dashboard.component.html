@@ -1,0 +1,46 @@
+<header class="mb-3">
+  <h2 class="page-title">Dashboard</h2>
+  <p class="page-subtitle">Welcome back. Here is your high-level financial summary.</p>
+</header>
+
+<section class="row g-3 mb-3">
+  <article class="col-12 col-md-4">
+    <div class="panel">
+      <p class="muted mb-1">Net Worth</p>
+      <p class="fs-4 fw-bold mb-0">{{ formatCurrency(netWorth(), 0) }}</p>
+    </div>
+  </article>
+  <article class="col-12 col-md-4">
+    <div class="panel">
+      <p class="muted mb-1">Income</p>
+      <p class="fs-4 fw-bold mb-0" style="color: var(--positive);">
+        {{ formatCurrency(totalIncome(), 0) }}
+      </p>
+    </div>
+  </article>
+  <article class="col-12 col-md-4">
+    <div class="panel">
+      <p class="muted mb-1">Expenses</p>
+      <p class="fs-4 fw-bold mb-0" style="color: var(--negative);">
+        {{ formatCurrency(totalExpenses(), 0) }}
+      </p>
+    </div>
+  </article>
+</section>
+
+<section class="panel">
+  <h3 class="h5 mb-3">Recent Transactions</h3>
+  @for (tx of recentTransactions(); track tx.id) {
+    <div
+      class="d-flex justify-content-between align-items-center py-2 border-bottom border-secondary-subtle"
+    >
+      <div>
+        <p class="mb-0 fw-medium">{{ tx.description }}</p>
+        <small class="muted">{{ tx.account }} · {{ formatDate(tx.date) }}</small>
+      </div>
+      <p class="mb-0 fw-semibold">
+        {{ tx.amount > 0 ? '+' : '' }}{{ formatCurrency(tx.amount) }}
+      </p>
+    </div>
+  }
+</section>
